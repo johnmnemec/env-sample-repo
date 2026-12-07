@@ -20,6 +20,7 @@ jobs:
           echo "The selected environment is ${{ inputs.envToDeploy}}"
 
   deployment:
+    needs: setup
     runs-on: self-hosted 
     environment: ${{ inputs.envToDeploy}}
     steps:
