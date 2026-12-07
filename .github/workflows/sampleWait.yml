@@ -1,0 +1,38 @@
+name: Wait Sample
+on:
+  workflow_dispatch:
+    inputs:
+      skipEnv:
+        type: boolean
+        default: false
+
+jobs:
+  setup:
+    runs-on: self-hosted
+    steps:
+      - run: echo "This is a setup step"
+
+  deploy-CLN1:
+    runs-on: self-hosted
+    steps:
+      - name: no skip 
+        if: ${{ inputs.skipEnv == false}}
+        run: echo "deploying to CLN1 has not been skipped"
+
+
+      - name: yes skip 
+        if: ${{ inputs.skipEnv == true}}
+        run: |
+          echo "deploying to CLN1 has been skipped"
+#         send an email notif 
+
+  deploy-acp:
+    runs-on: self-hosted
+    steps:
+      - run: echo "deploying to acceptance"
+# if skipEnv is false, do a wait       
+
+  deploy-stg:
+    runs-on: self-hosted
+    steps:
+      - run: echo "deploying to staging"

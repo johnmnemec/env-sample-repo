@@ -1,0 +1,27 @@
+name: Deployment Rules Sample
+on:
+  workflow_dispatch:
+    inputs:
+      envToDeploy:
+        type: choice
+        options:
+          - Test Environment 1 
+          - Test Environment 2 
+          - Test Environment 3 
+          - Test Environment 4 
+        default: No Environment
+
+jobs:
+  setup:
+    runs-on: self-hosted
+    steps:
+      - run: |
+          echo "This is a setup step"
+          echo "The selected environment is ${{ inputs.envToDeploy}}"
+
+  deployment:
+    runs-on: self-hosted 
+    environment: ${{ inputs.envToDeploy}}
+    steps:
+      - run: |
+          echo "This is a deployment step"
